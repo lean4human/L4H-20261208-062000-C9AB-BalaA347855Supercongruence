@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-062000-C9AB-BalaA347855Supercongruence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer \\(m\\), define \\(a(m)\\) by\n\\[\na(m)=\\frac{(4m)!}{(2m)!\\,m!}\\,\\frac{\\Gamma(1+m/3)}{\\Gamma(1+4m/3)}.\n\\]\n\nBala conjectured that for every prime \\(p\\ge 5\\) and all positive integers \\(n,k\\),\n\\[\na(np^k)\\equiv a(np^{k-1})\\pmod{p^{3k}}.\n\\]\nHere the two terms are taken as integers and their difference is divisible by \\(p^{3k}\\) in \\(\\mathbb Z\\).",
+          "title": "Bala’s supercongruence conjecture for OEIS A347855",
+          "value": "It asks whether multiplying a positive index by a prime preserves the residue to precision p^(3k) at each successive power p^k, including indices where the two factorial arguments have denominator three."
+        },
+        "zh": {
+          "statement": "对每个非负整数 \\(m\\)，定义\n\\[\na(m)=\\frac{(4m)!}{(2m)!\\,m!}\\,\\frac{\\Gamma(1+m/3)}{\\Gamma(1+4m/3)}.\n\\]\n\nBala 猜想，对每个素数 \\(p\\ge 5\\) 和任意正整数 \\(n,k\\)，都有\n\\[\na(np^k)\\equiv a(np^{k-1})\\pmod{p^{3k}}.\n\\]\n此处两项均取其整数值，且两项之差在 \\(\\mathbb Z\\) 中被 \\(p^{3k}\\) 整除。",
+          "title": "Bala 关于 OEIS A347855 的超同余猜想",
+          "value": "这条猜想要求沿素数幂逐级放大下标时，相邻两级在模 p^(3k) 的精度下同余，范围也包括两处分数阶乘的自变量分母为 3 的下标。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "A347855, full entry revision #31, %F, “Conjectural congruences: a(n*p^k) == a(n*p^(k-1)) ( mod p^(3*k) ) for prime p >= 5 and positive integers n and k.” Definition in %N and %C. Peter Bala added the same assertion in revision #2 on 17 September 2021.",
+        "path": "README.md",
+        "prior_credit": "Roberto Blanco Gómez proved the full range in Corollary 1.4(a) of his October 2026 preprint, DOI 10.5281/zenodo.23426707. Table 1 includes A347855 with denominator d = 3. Corollary 1.5 supplies integer values, so Theorem 1.1 applies to every prime p ≥ 5 and all positive n and k. Zudilin’s earlier mod p³ specialization in §5 covers the ordinary factorial ratio A295431 and hence A347855 at k = 1 with 3 dividing n.",
+        "revision": "1acc5ac1d723b280571244ffdafd25efdd7eabd5",
+        "sha256": "5250f04e682ec07d226980c6ed368f163f5979d1f361f585be042136a6a43cde"
+      },
+      "state": "preparing",
+      "target_digest": "cf8e463a6c6c84e0d16c22a1e8455eb3741f0a5fd26c16edb824eac2141b978b"
+    }
+  }
 }
