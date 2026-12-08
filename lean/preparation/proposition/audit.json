@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "m=0 is included and gives the displayed initial value 1.",
+      "clause": "sequence-definition",
+      "conclusion": "The target defines the same real sequence value used by the OEIS entry.",
+      "definitions": "The three ordinary factorials and the two Gamma terms in Target.lean are the exact %N and %C expression.",
+      "dependencies": "OEIS A347855 internal revision 31 %N and %C, local archived HTML and text, and the independently compiled Target.lean.",
+      "hypotheses": "All denominators are real-valued positive factorial or Gamma terms at the displayed nonnegative arguments.",
+      "nonvacuity": "The Gamma arguments are positive for every natural m, and the fixed upstream integrality declaration supplies integer values.",
+      "quantifiers": "The definition is for every nonnegative natural m.",
+      "scope_and_credit": "Peter Bala's sequence definition is retained verbatim in the frozen target. No neighboring sequence is folded into this target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Cases k=1, n divisible by p or 3, and p=5 are included.",
+      "clause": "supercongruence-quantifiers",
+      "conclusion": "The conclusion has the same congruence direction and modulus as the OEIS %F assertion.",
+      "definitions": "The compared indices are n*p^k and n*p^(k-1), and the modulus is p^(3*k) in ℤ.",
+      "dependencies": "OEIS revision 31 %F, revision 2 history entry, the frozen README and Target.lean.",
+      "hypotheses": "The positivity guard on k controls natural subtraction and the target imposes no extra divisibility condition on n.",
+      "nonvacuity": "The dossier's exact finite arithmetic sample covers p=5,7,11, n≤5 and k=1,2.",
+      "quantifiers": "The target has exactly prime p≥5 and positive n,k, with p,n,k independent.",
+      "scope_and_credit": "Peter Bala is the original proposer. The later written proof is credited separately to Roberto Blanco Gómez.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The use of k-1 is safe because 0<k, and the modulus is nonzero under p≥5.",
+      "clause": "integer-witnesses-and-congruence",
+      "conclusion": "The target states the integer-valued congruence required to interpret the OEIS assertion mathematically.",
+      "definitions": "Real cast equalities tie x and y to the Gamma-defined values, while Int.ModEq is the integer divisibility formulation.",
+      "dependencies": "Mathlib.Data.Int.ModEq, fixed upstream OeisA347855BalaThirdIndexIntegral.result, and Blanco Gómez DOI 10.5281/zenodo.23426707.",
+      "hypotheses": "No unrecorded assumption that p does not divide n or that 3 does not divide n is introduced.",
+      "nonvacuity": "The fixed TrureTuring result proves the integer witness premise for every natural index. Blanco Gómez's written Corollaries 1.4(a) and 1.5 cover the full supercongruence and integrality ranges.",
+      "quantifiers": "For every permitted p,n,k there are integer witnesses x and y.",
+      "scope_and_credit": "The candidate has no formal proof of this target. The exact gap is a missing Lean theorem or administrator proof PR establishing the p^(3k) congruence from a fixed upstream declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a275f2c3c64b4460de1c69640f522088846eb23c6481783fe905a18b876cbb1a",
+  "repository": "lean4human/L4H-20261208-062000-C9AB-BalaA347855Supercongruence",
+  "reviewer_operation": "site-review-FhthhNrV9IrZOw_H5nfPlRLPFlEGwxTfVoA8N_sqXTg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived full entry was read through the complete local revision 31 text, including %N, %C, %F, %e and %O. The revision history independently records the original addition in revision 2. The five neighboring sequence entries and the A347855 auxiliary and algebraicity questions were checked in the fixed batch literature, and the catalog snapshot reports no duplicate A347855 supercongruence. The frozen manuscript and Target.lean agree on the sequence formula, all hypotheses and the congruence direction. The independent Lean compilation succeeded with warnings treated as errors. The fixed TrureTuring declaration was checked at its source lines and covers integrality only. The cited Blanco Gómez result covers the full mathematical range in prose, so the remaining gap is formal proof submission rather than a source or target mismatch.",
+  "source_digest": "5250f04e682ec07d226980c6ed368f163f5979d1f361f585be042136a6a43cde",
+  "target_id": "proposition"
+}
