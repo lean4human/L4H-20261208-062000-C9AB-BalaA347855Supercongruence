@@ -24,6 +24,30 @@
           "value": "这条猜想要求沿素数幂逐级放大下标时，相邻两级在模 p^(3k) 的精度下同余，范围也包括两处分数阶乘的自变量分母为 3 的下标。"
         }
       },
+      "review": {
+        "boundary_cases": "The statement includes k=1, n=1, indices divisible by p, indices divisible by 3, and p=5. The definition includes m=0, although the congruence quantifiers use positive n and k.",
+        "correspondence": {
+          "conclusion": "For the two consecutive indices n*p^k and n*p^(k-1), integer values exist and their difference is divisible by the integer modulus p^(3*k).",
+          "correspondence": "The guard 0 < k makes natural subtraction k-1 equal the intended positive exponent predecessor. Integer casts identify the witnesses with the real-valued Gamma expression, and Int.ModEq expresses divisibility of their difference by the stated modulus.",
+          "definitions": "The ordinary factorials are the three natural factorial terms cast to ℝ. The two fractional factorials are Gamma(1+m/3) and Gamma(1+4m/3), exactly as specified by %C and the frozen Lean definition.",
+          "hypotheses": "The target quantifies over natural p,n,k, requires Nat.Prime p, 5 ≤ p, 0 < n and 0 < k, and permits n divisible by p or by 3.",
+          "reviewer": "site-review-FhthhNrV9IrZOw_H5nfPlRLPFlEGwxTfVoA8N_sqXTg",
+          "scope": "This is the complete A347855 supercongruence assertion. The neighboring A347854, A347856, A347857 and A347858 congruences, A347855 auxiliary integrality questions, and the ordinary generating-function algebraicity question are separate batch items.",
+          "source_statement": "The fixed OEIS internal revision 31 at https://oeis.org/A347855/internal has the definition in %N and the assertion in %F. The archived revision history records Peter Bala's revision 2 on 17 September 2021 adding the line beginning “Conjectural supercongruences”."
+        },
+        "dependencies": "The frozen Target.lean compiles independently with Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 using the supplied read-only cache. The fixed upstream declaration proves integrality only. Blanco Gómez's Corollary 1.4(a), Table 1 and Corollary 1.5 provide a written full-range result, but no complete supercongruence proof is present in the candidate repository.",
+        "domains": "m is a nonnegative natural index, while p,n,k are natural variables with the stated prime and positivity assumptions. Factorials and Gamma quotients are evaluated over ℝ, and congruence is in ℤ.",
+        "evidence": {
+          "audit_sha256": "052bbfd7c2d51de2ae1488242044f1f94c717384c92f10d5a5fb8d95b109056e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a275f2c3c64b4460de1c69640f522088846eb23c6481783fe905a18b876cbb1a"
+        },
+        "nonvacuity": "The sequence value at every natural index is an integer by the fixed TrureTuring declaration OeisA347855BalaThirdIndexIntegral.result at the fixed 6a75e45ffa17e072af804ba14016546336421869. The finite sample in the dossier also checks the stated congruence for p in {5,7,11}, n≤5 and k≤2.",
+        "preparer": "site-publication-1acc5ac1d723b280571244ffdafd25efdd7eabd5",
+        "reviewer": "site-review-FhthhNrV9IrZOw_H5nfPlRLPFlEGwxTfVoA8N_sqXTg",
+        "source_sha256": "5250f04e682ec07d226980c6ed368f163f5979d1f361f585be042136a6a43cde",
+        "target_digest": "cf8e463a6c6c84e0d16c22a1e8455eb3741f0a5fd26c16edb824eac2141b978b"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "1acc5ac1d723b280571244ffdafd25efdd7eabd5",
         "sha256": "5250f04e682ec07d226980c6ed368f163f5979d1f361f585be042136a6a43cde"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cf8e463a6c6c84e0d16c22a1e8455eb3741f0a5fd26c16edb824eac2141b978b"
     }
   }
